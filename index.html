@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<!-- SEO BLOCKING -->
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+<meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet" />
+<meta name="bingbot" content="noindex, nofollow" />
+<meta name="yandex" content="noindex, nofollow" />
+<meta name="yeti" content="noindex, nofollow" />
+<meta name="naverbot" content="noindex, nofollow" />
+<meta name="daumoa" content="noindex, nofollow" />
+
+<title>hurlab</title>
+<meta name="description" content="" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,200;0,9..144,300;0,9..144,400;1,9..144,200;1,9..144,300;1,9..144,400&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg: #F1ECDF;
+    --ink: #1A1814;
+    --ink-mid: #5A5650;
+    --ink-faint: rgba(26, 24, 20, 0.32);
+    --hairline: rgba(26, 24, 20, 0.14);
+
+    --serif: 'Fraunces', serif;
+    --mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--serif);
+    font-weight: 300;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* Very subtle paper warmth */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 30% 20%, rgba(255, 250, 230, 0.5) 0%, transparent 50%),
+      radial-gradient(ellipse at 70% 80%, rgba(26, 24, 20, 0.025) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
+    opacity: 0.035;
+    pointer-events: none;
+    z-index: 0;
+    mix-blend-mode: multiply;
+  }
+
+  /* ═══════════════════════════════════
+     FLOATING META — fixed overlay
+     ═══════════════════════════════════ */
+  .meta-overlay {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 100;
+  }
+
+  .meta-corner {
+    position: absolute;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.05em;
+    color: var(--ink-mid);
+    line-height: 1.7;
+    font-weight: 400;
+    text-transform: lowercase;
+  }
+  .meta-corner.tl { top: 2rem; left: 2.5rem; animation: fadeIn 1.2s ease-out 0.3s backwards; }
+  .meta-corner.tr { top: 2rem; right: 2.5rem; text-align: right; animation: fadeIn 1.2s ease-out 0.4s backwards; }
+  .meta-corner.bl { bottom: 2rem; left: 2.5rem; animation: fadeIn 1.2s ease-out 0.5s backwards; }
+  .meta-corner.br { bottom: 2rem; right: 2.5rem; text-align: right; animation: fadeIn 1.2s ease-out 0.6s backwards; }
+
+  .meta-corner .dim {
+    color: var(--ink-faint);
+    display: block;
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 0.15rem;
+  }
+
+  .live-dot {
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    background: var(--ink);
+    border-radius: 50%;
+    margin-right: 0.4rem;
+    animation: blink 2.4s infinite;
+    vertical-align: middle;
+  }
+
+  /* ═══════════════════════════════════
+     SECTION 1 — HERO
+     ═══════════════════════════════════ */
+  .hero {
+    height: 100vh;
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-mark {
+    font-family: var(--serif);
+    font-weight: 200;
+    font-size: clamp(7rem, 22vw, 18rem);
+    line-height: 0.85;
+    letter-spacing: -0.06em;
+    color: var(--ink);
+    animation: rise 1.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+    user-select: none;
+  }
+
+  .hero-mark .dot {
+    display: inline-block;
+    width: 0.18em;
+    height: 0.18em;
+    background: var(--ink);
+    border-radius: 50%;
+    margin-left: 0.08em;
+    vertical-align: 0.18em;
+    animation: rise 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+  }
+
+  /* ═══════════════════════════════════
+     SECTION 2 — STATEMENT
+     ═══════════════════════════════════ */
+  .statement {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 4rem max(2.5rem, 6vw);
+    position: relative;
+    z-index: 1;
+  }
+
+  .statement-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .statement-tag {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 3rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .statement-tag::before {
+    content: '';
+    width: 24px;
+    height: 1px;
+    background: var(--ink-faint);
+  }
+
+  .statement-body {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(2rem, 5vw, 4rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    max-width: 22ch;
+  }
+  .statement-body em {
+    font-style: italic;
+    font-weight: 300;
+  }
+
+  .statement-foot {
+    margin-top: 4rem;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    color: var(--ink-mid);
+    max-width: 50ch;
+    line-height: 1.7;
+  }
+
+  /* ═══════════════════════════════════
+     SECTION 3 — DETAILS (collapsed)
+     ═══════════════════════════════════ */
+  .details {
+    min-height: 80vh;
+    padding: 6rem max(2.5rem, 6vw) 8rem;
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid var(--hairline);
+  }
+
+  .details-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 4rem;
+  }
+
+  .details-heading {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    padding-top: 0.5rem;
+  }
+
+  .details-heading .num {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 300;
+    font-size: 2rem;
+    color: var(--ink);
+    display: block;
+    margin-bottom: 0.6rem;
+    letter-spacing: -0.02em;
+  }
+
+  .spec {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    line-height: 1.7;
+    color: var(--ink);
+  }
+  .spec-row {
+    display: grid;
+    grid-template-columns: 9rem 1fr;
+    gap: 1.5rem;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--hairline);
+    align-items: baseline;
+  }
+  .spec-row:first-child { padding-top: 0; }
+  .spec-row:last-child { border-bottom: none; }
+  .spec-label {
+    color: var(--ink-faint);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.65rem;
+    font-weight: 400;
+  }
+  .spec-value {
+    color: var(--ink);
+    font-weight: 400;
+    letter-spacing: -0.005em;
+  }
+
+  /* ═══════════════════════════════════
+     SECTION 4 — CONTACT
+     ═══════════════════════════════════ */
+  .contact {
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 4rem 2rem;
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid var(--hairline);
+  }
+
+  .contact-inner {
+    max-width: 900px;
+  }
+
+  .contact-tag {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 3rem;
+  }
+
+  .contact-link {
+    display: inline-block;
+    font-family: var(--serif);
+    font-weight: 200;
+    font-style: italic;
+    font-size: clamp(2rem, 6vw, 4.5rem);
+    line-height: 1.1;
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: -0.025em;
+    position: relative;
+    transition: opacity 0.4s ease;
+  }
+  .contact-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0.05em;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: var(--ink);
+    transform-origin: left;
+    transform: scaleX(0);
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .contact-link:hover::after { transform: scaleX(1); }
+  .contact-link:hover { opacity: 0.7; }
+
+  .contact-foot {
+    margin-top: 4rem;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    color: var(--ink-faint);
+    text-transform: uppercase;
+  }
+
+  /* ═══════════════════════════════════
+     ANIMATIONS
+     ═══════════════════════════════════ */
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(40px); filter: blur(8px); }
+    to { opacity: 1; transform: translateY(0); filter: blur(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes blink {
+    0%, 60% { opacity: 1; }
+    80%, 100% { opacity: 0.15; }
+  }
+
+  /* Reveal on scroll */
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .reveal.in {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  ::selection { background: var(--ink); color: var(--bg); }
+
+  /* MOBILE */
+  @media (max-width: 760px) {
+    .meta-corner.tl { top: 1.25rem; left: 1.25rem; }
+    .meta-corner.tr { top: 1.25rem; right: 1.25rem; }
+    .meta-corner.bl { bottom: 1.25rem; left: 1.25rem; }
+    .meta-corner.br { bottom: 1.25rem; right: 1.25rem; }
+
+    .details-inner {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+    .spec-row {
+      grid-template-columns: 1fr;
+      gap: 0.25rem;
+      padding: 0.6rem 0;
+    }
+    .statement {
+      padding: 6rem 1.5rem;
+    }
+    .details {
+      padding: 4rem 1.5rem 6rem;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- Floating metadata overlay -->
+<div class="meta-overlay">
+  <div class="meta-corner tl">
+    <span class="dim">studio</span>
+    independent · solo
+  </div>
+  <div class="meta-corner tr">
+    <span class="dim">loc.</span>
+    36.39° 127.36°
+  </div>
+  <div class="meta-corner bl">
+    <span class="dim">est.</span>
+    mmxxvi
+  </div>
+  <div class="meta-corner br">
+    <span class="live-dot"></span>currently building
+  </div>
+</div>
+
+<!-- ═══ SECTION 1 — HERO ═══ -->
+<section class="hero">
+  <h1 class="hero-mark">hurlab<span class="dot"></span></h1>
+</section>
+
+<!-- ═══ SECTION 2 — STATEMENT ═══ -->
+<section class="statement">
+  <div class="statement-inner">
+    <div class="statement-tag reveal">A — Practice</div>
+    <p class="statement-body reveal">
+      Make smaller things.<br>
+      Ship them <em>anyway.</em><br>
+      Operate them in public.
+    </p>
+    <p class="statement-foot reveal">
+      hurlab is a single-person software studio. One problem at a time. One product at a time. No roadmap deck, no funding round — just steady output, from a small office in Daejeon.
+    </p>
+  </div>
+</section>
+
+<!-- ═══ SECTION 3 — DETAILS ═══ -->
+<section class="details">
+  <div class="details-inner">
+    <div class="details-heading reveal">
+      <span class="num">B</span>
+      — Reference
+    </div>
+    <div class="spec reveal">
+      <div class="spec-row">
+        <div class="spec-label">Entity</div>
+        <div class="spec-value">hurlab</div>
+      </div>
+      <div class="spec-row">
+        <div class="spec-label">Founder</div>
+        <div class="spec-value">HurCheongHwan</div>
+      </div>
+      <div class="spec-row">
+        <div class="spec-label">Reg. No.</div>
+        <div class="spec-value">415-10-64184</div>
+      </div>
+      <div class="spec-row">
+        <div class="spec-label">Address</div>
+        <div class="spec-value">S25, Rm 203, 2F, 15 Gyeryong-ro 105beon-gil, Yuseong-gu, Daejeon 34187, KR</div>
+      </div>
+      <div class="spec-row">
+        <div class="spec-label">Industry</div>
+        <div class="spec-value">Application software · electronic commerce</div>
+      </div>
+      <div class="spec-row">
+        <div class="spec-label">Established</div>
+        <div class="spec-value">2026.05.18</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SECTION 4 — CONTACT ═══ -->
+<section class="contact">
+  <div class="contact-inner">
+    <div class="contact-tag reveal">C — Reach</div>
+    <a href="mailto:hurlab.biz@gmail.com" class="contact-link reveal">
+      hurlab.biz<br>@gmail.com
+    </a>
+    <div class="contact-foot reveal">For business, partnerships, press</div>
+  </div>
+</section>
+
+<script>
+  // Scroll-triggered reveal
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+
+</body>
+</html>
