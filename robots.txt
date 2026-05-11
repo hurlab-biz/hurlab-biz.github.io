@@ -1,0 +1,30 @@
+# Block all search engine bots from crawling this site
+# This is a private business identity page
+ 
+User-agent: *
+Disallow: /
+ 
+# Specific bot blocks (extra protection)
+User-agent: Googlebot
+Disallow: /
+ 
+User-agent: Bingbot
+Disallow: /
+ 
+User-agent: Yeti
+Disallow: /
+ 
+User-agent: NaverBot
+Disallow: /
+ 
+User-agent: Daum
+Disallow: /
+ 
+User-agent: Yandex
+Disallow: /
+ 
+User-agent: Baiduspider
+Disallow: /
+ 
+# No sitemap intentionally — we want this site invisible
+ 
